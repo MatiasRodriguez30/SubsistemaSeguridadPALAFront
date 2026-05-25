@@ -1,0 +1,275 @@
+.loading {
+  text-align: center;
+  padding: 6rem;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  font-weight: 600;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.breadLink { 
+  color: var(--primary); 
+  transition: all 0.2s ease;
+}
+
+.breadLink:hover { 
+  color: var(--accent); 
+}
+
+.breadSep { 
+  opacity: 0.3; 
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+  animation: fadeIn 0.5s ease-out;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 1.5rem;
+  border-radius: 20px;
+  border: 1px solid var(--surface-border);
+}
+
+.rolIcon {
+  font-size: 1.5rem;
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  color: white;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-family: 'Outfit', var(--font-sans);
+  box-shadow: 0 4px 10px rgba(0, 80, 179, 0.15);
+  flex-shrink: 0;
+}
+
+.rolTitle {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0 0.35rem;
+  font-family: 'Outfit', var(--font-sans);
+}
+
+.rolDesc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Two columns */
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 2.5rem;
+  align-items: start;
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (max-width: 990px) {
+  .twoCol { grid-template-columns: 1fr; }
+}
+
+/* Permission sections */
+.permSection { 
+  margin-bottom: 2.5rem; 
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.empty {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-style: italic;
+  font-weight: 500;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px dashed var(--surface-border);
+  border-radius: 10px;
+}
+
+.permList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.permRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  gap: 1.25rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 10px rgba(0, 80, 179, 0.01);
+}
+
+.permRow:hover {
+  background: var(--surface-hover);
+  border-color: var(--surface-border-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 80, 179, 0.04);
+}
+
+.permAssigned {
+  border-color: rgba(16, 185, 129, 0.25);
+  background: rgba(16, 185, 129, 0.02);
+}
+
+.permAssigned:hover {
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.permName {
+  font-size: 0.85rem;
+  color: var(--primary);
+  font-weight: 600;
+  font-family: monospace;
+  background: rgba(0, 80, 179, 0.04);
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 80, 179, 0.08);
+  letter-spacing: 0.02em;
+}
+
+.btnRevoke {
+  background: rgba(239, 68, 68, 0.05);
+  color: #c2410c;
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+}
+
+.btnRevoke:hover { 
+  background: rgba(239, 68, 68, 0.1); 
+  border-color: rgba(239, 68, 68, 0.25);
+  transform: translateY(-1px);
+}
+
+.btnAssign {
+  background: rgba(0, 80, 179, 0.05);
+  color: var(--primary);
+  border: 1px solid rgba(0, 80, 179, 0.2);
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+}
+
+.btnAssign:hover { 
+  background: rgba(0, 80, 179, 0.1); 
+  border-color: rgba(0, 80, 179, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Sidebar Frosted Card */
+.formCard {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--surface-border);
+  border-radius: 20px;
+  padding: 1.75rem;
+  box-shadow: 0 10px 30px rgba(0, 80, 179, 0.02);
+  transition: border-color 0.3s ease;
+}
+
+.formCard:hover {
+  border-color: var(--surface-border-hover);
+}
+
+.formTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--text-main);
+  font-family: 'Outfit', var(--font-sans);
+  border-left: 3px solid var(--primary);
+  padding-left: 0.6rem;
+  line-height: 1.2;
+}
+
+.formHint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.field {
+  margin-bottom: 1.1rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.45rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.error {
+  color: var(--error);
+  font-size: 0.8rem;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: 8px;
+  padding: 0.6rem 0.85rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}

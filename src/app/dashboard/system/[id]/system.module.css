@@ -1,0 +1,708 @@
+.loading {
+  text-align: center;
+  padding: 6rem;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  font-weight: 600;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.breadLink {
+  color: var(--primary);
+  transition: all 0.2s ease;
+}
+
+.breadLink:hover { 
+  color: var(--accent);
+}
+
+.breadSep { 
+  opacity: 0.3; 
+}
+
+/* System header */
+.sysHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.sysAvatar {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(0, 80, 179, 0.15);
+}
+
+.sysTitle {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0 0.35rem;
+  letter-spacing: -0.01em;
+}
+
+.sysMeta {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 500;
+}
+
+.sysMeta code {
+  background: rgba(0, 80, 179, 0.04);
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-family: monospace;
+  border: 1px solid rgba(0, 80, 179, 0.08);
+  font-weight: 600;
+}
+
+.badge {
+  padding: 0.25rem 0.65rem;
+  border-radius: 99px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid transparent;
+}
+
+.green { 
+  background: var(--success-bg); 
+  color: var(--success); 
+  border-color: var(--success-border);
+}
+
+.red { 
+  background: var(--error-bg); 
+  color: var(--error); 
+  border-color: var(--error-border);
+}
+
+/* Tabs Navigation */
+.tabBar {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--surface-border);
+  margin-bottom: 2.25rem;
+  animation: fadeIn 0.55s ease-out;
+}
+
+.tabBtn {
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: var(--font-sans);
+}
+
+.tabBtn:hover { 
+  color: var(--text-main); 
+  background: rgba(0, 80, 179, 0.03);
+}
+
+.tabActive {
+  color: var(--primary) !important;
+  border-bottom-color: var(--primary) !important;
+  background: var(--primary-glow);
+  border-radius: 8px 8px 0 0;
+}
+
+.tabContent { 
+  animation: tabFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
+}
+
+@keyframes tabFadeIn { 
+  from { opacity: 0; transform: translateY(6px); } 
+  to { opacity: 1; transform: none; } 
+}
+
+/* Stat Cards Upper section */
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.summaryCard {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 18px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-shadow: 0 4px 15px rgba(0, 80, 179, 0.02);
+  transition: all 0.3s ease;
+}
+
+.summaryCard:hover {
+  border-color: var(--surface-border-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 80, 179, 0.05);
+}
+
+.summaryLabel {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.summaryValue {
+  font-size: 2rem;
+  color: var(--text-main);
+  font-weight: 800;
+  font-family: 'Outfit', var(--font-sans);
+}
+
+/* Two Column Layout for Tabs */
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (max-width: 990px) {
+  .twoCol { grid-template-columns: 1fr; }
+  .summaryGrid { grid-template-columns: 1fr; }
+}
+
+.sectionHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.sectionTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 0.35rem;
+  font-family: 'Outfit', var(--font-sans);
+}
+
+.sectionCopy {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 3.5rem 2rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px dashed var(--surface-border);
+  border-radius: 16px;
+  font-weight: 500;
+}
+
+/* Tables and records */
+.tableWrap {
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid var(--surface-border);
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 80, 179, 0.02);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+.table th {
+  background: rgba(0, 80, 179, 0.04);
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--surface-border);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 1.1rem 1.25rem;
+  border-top: 1px solid rgba(0, 80, 179, 0.04);
+  color: var(--text-main);
+  vertical-align: middle;
+}
+
+.table tr:hover td {
+  background: rgba(0, 80, 179, 0.015);
+}
+
+.tdEmail { 
+  font-weight: 600; 
+  color: var(--text-main); 
+  font-size: 0.92rem;
+}
+
+.tdDate { 
+  font-size: 0.8rem; 
+  color: var(--text-muted); 
+  white-space: nowrap; 
+  font-weight: 500;
+}
+
+.accountCell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.subtleText {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 99px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
+}
+
+.rolTag {
+  display: inline-block;
+  background: rgba(0, 80, 179, 0.05);
+  color: var(--primary);
+  border: 1px solid rgba(0, 80, 179, 0.18);
+  padding: 0.25rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.rolTag:hover {
+  background: rgba(0, 80, 179, 0.1);
+  border-color: rgba(0, 80, 179, 0.3);
+}
+
+.noRol {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.tdActions { 
+  white-space: nowrap; 
+}
+
+/* User actions within table */
+.actionStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-start;
+  min-width: 280px;
+  background: rgba(0, 80, 179, 0.01);
+  padding: 0.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 80, 179, 0.04);
+}
+
+.revokeList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.btnRevoke {
+  background: rgba(239, 68, 68, 0.05);
+  color: #c2410c;
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: var(--font-sans);
+}
+
+.btnRevoke:hover { 
+  background: rgba(239, 68, 68, 0.1); 
+  border-color: rgba(239, 68, 68, 0.25);
+  transform: translateY(-1px);
+}
+
+.assignWidget {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.assignControls {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  width: 100%;
+}
+
+.assignSelect {
+  background: #ffffff;
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  color: var(--text-main);
+  padding: 0.45rem 0.75rem;
+  font-size: 0.8rem;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  outline: none;
+  flex: 1;
+  min-width: 140px;
+  transition: all 0.2s ease;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23475569'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  background-size: 1rem;
+  padding-right: 2rem;
+}
+
+.assignSelect:focus { 
+  border-color: var(--primary); 
+  box-shadow: 0 0 0 2px var(--primary-glow);
+}
+
+.assignEmpty {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.btnAssign {
+  background: rgba(0, 80, 179, 0.05);
+  color: var(--primary);
+  border: 1px solid rgba(0, 80, 179, 0.2);
+  padding: 0.45rem 0.95rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: var(--font-sans);
+}
+
+.btnAssign:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.btnAssign:not(:disabled):hover {
+  background: rgba(0, 80, 179, 0.1);
+  border-color: rgba(0, 80, 179, 0.35);
+  transform: translateY(-1px);
+}
+
+.roleCluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.passwordBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.passwordInput {
+  width: 100% !important;
+  margin-bottom: 0 !important;
+  font-size: 0.8rem !important;
+  padding: 0.45rem 0.75rem !important;
+}
+
+.secondaryButton {
+  background: rgba(71, 85, 105, 0.05);
+  color: var(--text-muted);
+  border: 1px solid rgba(71, 85, 105, 0.15);
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: var(--font-sans);
+  text-align: center;
+}
+
+.secondaryButton:hover:not(:disabled) {
+  background: rgba(71, 85, 105, 0.12);
+  border-color: rgba(71, 85, 105, 0.25);
+  transform: translateY(-1px);
+}
+
+.secondaryButton:disabled,
+.dangerButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.dangerButton {
+  background: rgba(239, 68, 68, 0.05);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: var(--font-sans);
+  width: 100%;
+  text-align: center;
+}
+
+.dangerButton:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.25);
+  transform: translateY(-1px);
+}
+
+.inlineError {
+  color: var(--error);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Roles List tab content */
+.roleList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.roleCard {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.1rem 1.4rem;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(0, 80, 179, 0.01);
+}
+
+.roleCard:hover {
+  background: var(--surface-hover);
+  border-color: var(--surface-border-hover);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 20px rgba(0, 80, 179, 0.05),
+    0 0 15px rgba(0, 80, 179, 0.02);
+}
+
+.roleCard:hover .roleIcon {
+  transform: scale(1.05);
+  background: rgba(0, 80, 179, 0.1);
+  border-color: rgba(0, 80, 179, 0.25);
+}
+
+.roleIcon { 
+  font-size: 1.15rem; 
+  width: 44px;
+  height: 44px;
+  background: rgba(0, 80, 179, 0.05);
+  border: 1px solid rgba(0, 80, 179, 0.15);
+  color: var(--primary);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.roleBody { 
+  flex: 1; 
+}
+
+.roleName {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 0.25rem;
+  font-family: 'Outfit', var(--font-sans);
+}
+
+.roleDesc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0;
+  font-weight: 500;
+}
+
+.chevron {
+  color: #94a3b8;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* Frosted Form Cards for sidebar */
+.formCard {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--surface-border);
+  border-radius: 20px;
+  padding: 1.75rem;
+  box-shadow: 0 10px 30px rgba(0, 80, 179, 0.02);
+  transition: border-color 0.3s ease;
+}
+
+.formCard:hover {
+  border-color: var(--surface-border-hover);
+}
+
+.formTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--text-main);
+  font-family: 'Outfit', var(--font-sans);
+  border-left: 3px solid var(--primary);
+  padding-left: 0.6rem;
+  line-height: 1.2;
+}
+
+.formCopy {
+  margin: 0 0 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-weight: 1.5;
+  font-weight: 500;
+}
+
+.field {
+  margin-bottom: 1.1rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.45rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 0.35rem;
+  font-weight: 500;
+}
+
+.error {
+  color: var(--error);
+  font-size: 0.8rem;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: 8px;
+  padding: 0.6rem 0.85rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.keyDisplay {
+  background: rgba(0, 80, 179, 0.04);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: var(--primary);
+  font-family: monospace;
+  border: 1px solid rgba(0, 80, 179, 0.08);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.revealButton {
+  background: rgba(0, 80, 179, 0.05);
+  border: 1px solid rgba(0, 80, 179, 0.18);
+  color: var(--primary);
+  border-radius: 6px;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  padding: 0;
+  vertical-align: middle;
+}
+
+.revealButton:hover {
+  background: rgba(0, 80, 179, 0.12);
+  border-color: rgba(0, 80, 179, 0.3);
+  transform: translateY(-1px);
+}
