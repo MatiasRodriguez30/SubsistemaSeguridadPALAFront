@@ -18,10 +18,11 @@ export async function readApiError(response: Response, fallback: string) {
   try {
     const payload = (await response.json()) as {
       message?: string;
+      mensaje?: string;
       error?: string;
     };
 
-    return payload.message ?? payload.error ?? fallback;
+    return payload.message ?? payload.mensaje ?? payload.error ?? fallback;
   } catch {
     return fallback;
   }

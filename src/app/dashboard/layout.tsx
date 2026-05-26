@@ -50,7 +50,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <div className={styles.userPanel}>
           <div className={styles.userMeta}>
             <span className={styles.userMail}>{session?.mailUsuario}</span>
-            <span className={styles.userRoles}>{session?.roles.join(", ") || "Sin roles"}</span>
           </div>
           <button type="button" className={styles.logoutButton} onClick={handleLogout}>
             Salir

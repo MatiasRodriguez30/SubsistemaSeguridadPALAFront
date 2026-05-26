@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import styles from "./system.module.css";
 import { apiFetch, readApiError } from "@/lib/api";
@@ -118,9 +118,10 @@ function AssignRolWidget({
 export default function SystemPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const sistemaId = Number(id);
 
-  const [tab, setTab] = useState<ActiveTab>("usuarios");
+  const [tab, setTab] = useState<ActiveTab>(searchParams.get("tab") === "roles" ? "roles" : "usuarios");
   const [revealKey, setRevealKey] = useState(false);
   const [sistema, setSistema] = useState<Sistema | null>(null);
   const [usuarios, setUsuarios] = useState<Usuario[]>([]);
@@ -139,6 +140,8 @@ export default function SystemPage() {
   const [passwordBusyId, setPasswordBusyId] = useState<number | null>(null);
   const [deletingUsuarioSistemaId, setDeletingUsuarioSistemaId] = useState<number | null>(null);
   const [usuarioActionErrors, setUsuarioActionErrors] = useState<Record<number, string>>({});
+  const [expandedUsuarioId, setExpandedUsuarioId] = useState<number | null>(null);
+  const [manageTab, setManageTab] = useState<"roles" | "password" | "danger">("roles");
 
   const [newRolNombre, setNewRolNombre] = useState("");
   const [newRolDesc, setNewRolDesc] = useState("");
@@ -683,61 +686,124 @@ export default function SystemPage() {
                               )}
                             </td>
                             <td className={styles.tdActions}>
-                              <div className={styles.actionStack}>
-                                <div className={styles.revokeList}>
-                                  {assignedRoles.map(({ assignment, rol }) => (
+                              {expandedUsuarioId === usuarioSistema.id ? (
+                                <div className={styles.managePanel}>
+                                  <div className={styles.manageHeader}>
+                                    <div className={styles.manageTabs}>
+                                      <button 
+                                        type="button"
+                                        className={manageTab === "roles" ? styles.activeManageTab : styles.manageTab} 
+                                        onClick={() => setManageTab("roles")}
+                                      >
+                                        Roles
+                                      </button>
+                                      <button 
+                                        type="button"
+                                        className={manageTab === "password" ? styles.activeManageTab : styles.manageTab} 
+                                        onClick={() => setManageTab("password")}
+                                      >
+                                        Contraseña
+                                      </button>
+                                      <button 
+                                        type="button"
+                                        className={manageTab === "danger" ? styles.activeManageTab : styles.manageTab} 
+                                        onClick={() => setManageTab("danger")}
+                                      >
+                                        Baja
+                                      </button>
+                                    </div>
                                     <button
-                                      key={assignment.id}
                                       type="button"
-                                      className={styles.btnRevoke}
-                                      onClick={() => void revokeRol(usuarioSistema.id, assignment.id)}
+                                      className={styles.closeButton}
+                                      onClick={() => setExpandedUsuarioId(null)}
+                                      title="Cerrar panel de opciones"
                                     >
-                                      Revocar {rol.nombreRol}
+                                      ✕
                                     </button>
-                                  ))}
+                                  </div>
+
+                                  <div className={styles.manageContent}>
+                                    {manageTab === "roles" && (
+                                      <>
+                                        <AssignRolWidget
+                                          roles={availableRoles}
+                                          onAssigned={(rolId) => assignRol(usuarioSistema, rolId)}
+                                        />
+                                        {assignedRoles.length > 0 && (
+                                          <div className={styles.revokeList} style={{ marginTop: '0.5rem' }}>
+                                            {assignedRoles.map(({ assignment, rol }) => (
+                                              <button
+                                                key={assignment.id}
+                                                type="button"
+                                                className={styles.btnRevoke}
+                                                onClick={() => void revokeRol(usuarioSistema.id, assignment.id)}
+                                              >
+                                                Revocar {rol.nombreRol}
+                                              </button>
+                                            ))}
+                                          </div>
+                                        )}
+                                      </>
+                                    )}
+
+                                    {manageTab === "password" && (
+                                      <div className={styles.passwordBlock}>
+                                        <input
+                                          className={`input-field ${styles.passwordInput}`}
+                                          type="password"
+                                          placeholder="Nueva contrasena"
+                                          value={passwordDrafts[usuarioSistema.id] || ""}
+                                          onChange={(event) => {
+                                            const nextValue = event.target.value;
+                                            setPasswordDrafts((previous) => ({
+                                              ...previous,
+                                              [usuarioSistema.id]: nextValue,
+                                            }));
+                                            clearUsuarioActionError(usuarioSistema.id);
+                                          }}
+                                        />
+                                        <button
+                                          type="button"
+                                          className={styles.secondaryButton}
+                                          onClick={() => void handleUpdatePassword(usuarioSistema.id)}
+                                          disabled={passwordBusyId === usuarioSistema.id}
+                                        >
+                                          {passwordBusyId === usuarioSistema.id ? "Guardando..." : "Cambiar contrasena"}
+                                        </button>
+                                      </div>
+                                    )}
+
+                                    {manageTab === "danger" && (
+                                      <div className={styles.dangerWarningBox}>
+                                        <p style={{ margin: 0, fontSize: "0.85rem", color: "var(--error)", fontWeight: 500, lineHeight: 1.4 }}>
+                                          <strong>Advertencia:</strong> Dar de baja a este usuario del sistema. Perderá todos sus roles y accesos permanentemente.
+                                        </p>
+                                        <button
+                                          type="button"
+                                          className={styles.dangerButton}
+                                          onClick={() => void handleDeleteUsuarioSistema(usuarioSistema.id)}
+                                          disabled={deletingUsuarioSistemaId === usuarioSistema.id}
+                                        >
+                                          {deletingUsuarioSistemaId === usuarioSistema.id ? "Dando de baja..." : "Dar de baja"}
+                                        </button>
+                                      </div>
+                                    )}
+
+                                    {actionError ? <span className={styles.inlineError}>{actionError}</span> : null}
+                                  </div>
                                 </div>
-
-                                <AssignRolWidget
-                                  roles={availableRoles}
-                                  onAssigned={(rolId) => assignRol(usuarioSistema, rolId)}
-                                />
-
-                                <div className={styles.passwordBlock}>
-                                  <input
-                                    className={`input-field ${styles.passwordInput}`}
-                                    type="password"
-                                    placeholder="Nueva contrasena"
-                                    value={passwordDrafts[usuarioSistema.id] || ""}
-                                    onChange={(event) => {
-                                      const nextValue = event.target.value;
-                                      setPasswordDrafts((previous) => ({
-                                        ...previous,
-                                        [usuarioSistema.id]: nextValue,
-                                      }));
-                                      clearUsuarioActionError(usuarioSistema.id);
-                                    }}
-                                  />
-                                  <button
-                                    type="button"
-                                    className={styles.secondaryButton}
-                                    onClick={() => void handleUpdatePassword(usuarioSistema.id)}
-                                    disabled={passwordBusyId === usuarioSistema.id}
-                                  >
-                                    {passwordBusyId === usuarioSistema.id ? "Guardando..." : "Cambiar contrasena"}
-                                  </button>
-                                </div>
-
+                              ) : (
                                 <button
                                   type="button"
-                                  className={styles.dangerButton}
-                                  onClick={() => void handleDeleteUsuarioSistema(usuarioSistema.id)}
-                                  disabled={deletingUsuarioSistemaId === usuarioSistema.id}
+                                  className={styles.secondaryButton}
+                                  onClick={() => {
+                                    setExpandedUsuarioId(usuarioSistema.id);
+                                    setManageTab("roles"); // Reset a la pestaña por defecto
+                                  }}
                                 >
-                                  {deletingUsuarioSistemaId === usuarioSistema.id ? "Dando de baja..." : "Dar de baja"}
+                                  Administrar
                                 </button>
-
-                                {actionError ? <span className={styles.inlineError}>{actionError}</span> : null}
-                              </div>
+                              )}
                             </td>
                           </tr>
                         );

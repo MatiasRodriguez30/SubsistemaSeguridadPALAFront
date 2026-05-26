@@ -11,7 +11,7 @@
   justify-content: space-between;
   padding: 0 2.5rem;
   height: 65px;
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(10, 10, 10, 0.78);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--surface-border);
@@ -38,8 +38,8 @@
 .brandIcon {
   width: 34px;
   height: 34px;
-  background: rgba(0, 80, 179, 0.08);
-  border: 1px solid rgba(0, 80, 179, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -126,18 +126,6 @@
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-}
-
-.userRoles {
-  color: var(--text-muted);
-  font-size: 0.72rem;
-  max-width: 240px;
-  text-align: right;
-  background: rgba(0, 80, 179, 0.04);
-  padding: 0.1rem 0.45rem;
-  border-radius: 6px;
-  border: 1px solid rgba(0, 80, 179, 0.08);
-  font-weight: 600;
 }
 
 .logoutButton {

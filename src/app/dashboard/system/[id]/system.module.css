@@ -232,7 +232,7 @@
   font-size: 0.9rem;
   padding: 3.5rem 2rem;
   text-align: center;
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.02);
   border: 1px dashed var(--surface-border);
   border-radius: 16px;
   font-weight: 500;
@@ -243,8 +243,8 @@
   overflow-x: auto;
   border-radius: 16px;
   border: 1px solid var(--surface-border);
-  background: #ffffff;
-  box-shadow: 0 4px 20px rgba(0, 80, 179, 0.02);
+  background: var(--surface);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
 .table {
@@ -255,7 +255,7 @@
 }
 
 .table th {
-  background: rgba(0, 80, 179, 0.04);
+  background: rgba(255, 255, 255, 0.03);
   color: var(--text-muted);
   font-weight: 700;
   font-size: 0.72rem;
@@ -268,13 +268,13 @@
 
 .table td {
   padding: 1.1rem 1.25rem;
-  border-top: 1px solid rgba(0, 80, 179, 0.04);
+  border-top: 1px solid var(--surface-border);
   color: var(--text-main);
   vertical-align: middle;
 }
 
 .table tr:hover td {
-  background: rgba(0, 80, 179, 0.015);
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .tdEmail { 
@@ -315,20 +315,20 @@
 
 .rolTag {
   display: inline-block;
-  background: rgba(0, 80, 179, 0.05);
-  color: var(--primary);
-  border: 1px solid rgba(0, 80, 179, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+  border: 1px solid var(--surface-border);
   padding: 0.25rem 0.65rem;
   border-radius: 8px;
   font-size: 0.78rem;
   font-weight: 600;
   transition: all 0.2s ease;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
 
 .rolTag:hover {
-  background: rgba(0, 80, 179, 0.1);
-  border-color: rgba(0, 80, 179, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .noRol {
@@ -349,10 +349,10 @@
   gap: 1rem;
   align-items: flex-start;
   min-width: 280px;
-  background: rgba(0, 80, 179, 0.01);
+  background: rgba(255, 255, 255, 0.02);
   padding: 0.75rem;
   border-radius: 12px;
-  border: 1px solid rgba(0, 80, 179, 0.04);
+  border: 1px solid var(--surface-border);
 }
 
 .revokeList {
@@ -378,6 +378,95 @@
   background: rgba(239, 68, 68, 0.1); 
   border-color: rgba(239, 68, 68, 0.25);
   transform: translateY(-1px);
+}
+
+.managePanel {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  margin-top: 0.5rem;
+  min-width: 320px;
+}
+
+.manageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--surface-border);
+  background: rgba(0, 80, 179, 0.02);
+  padding: 0 0.5rem;
+}
+
+.manageTabs {
+  display: flex;
+}
+
+.manageTab {
+  padding: 0.75rem 1rem;
+  background: none;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  font-family: var(--font-sans);
+}
+
+.manageTab:hover {
+  color: var(--text-main);
+  background: rgba(0, 80, 179, 0.03);
+}
+
+.activeManageTab {
+  padding: 0.75rem 1rem;
+  background: none;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary);
+  cursor: pointer;
+  border-bottom: 2px solid var(--primary);
+  font-family: var(--font-sans);
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.closeButton:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-main);
+}
+
+.manageContent {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dangerWarningBox {
+  background: rgba(239, 68, 68, 0.04);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
 .assignWidget {

@@ -215,7 +215,7 @@ export default function RolPage() {
         <span className={styles.breadSep}>/</span>
         <Link href={`/dashboard/system/${id}`} className={styles.breadLink}>Sistema #{id}</Link>
         <span className={styles.breadSep}>/</span>
-        <span>Roles</span>
+        <Link href={`/dashboard/system/${id}?tab=roles`} className={styles.breadLink}>Roles</Link>
         <span className={styles.breadSep}>/</span>
         <span>{rol.nombreRol}</span>
       </div>
@@ -279,12 +279,14 @@ export default function RolPage() {
                         </>
                       ) : (
                         <>
-                          <span className={styles.permName}>{permiso.nombrePermiso}</span>
-                          <button className={styles.btnAssign} onClick={() => startEditPermiso(permiso)}>Editar</button>
-                          <button className={styles.btnRevoke} onClick={() => revoke(rolPerm.id)}>Revocar</button>
-                          <button className={styles.btnRevoke} onClick={() => void handleDeletePermiso(permiso.id)} disabled={deletingPermisoId === permiso.id}>
-                            {deletingPermisoId === permiso.id ? "..." : "Dar de baja"}
-                          </button>
+                          <span className={styles.permName} style={{ flex: 1 }}>{permiso.nombrePermiso}</span>
+                          <div style={{ display: 'flex', gap: '0.75rem' }}>
+                            <button className={styles.btnAssign} onClick={() => startEditPermiso(permiso)}>Editar</button>
+                            <button className={styles.btnRevoke} onClick={() => revoke(rolPerm.id)}>Revocar</button>
+                            <button className={styles.btnRevoke} onClick={() => void handleDeletePermiso(permiso.id)} disabled={deletingPermisoId === permiso.id}>
+                              {deletingPermisoId === permiso.id ? "..." : "Dar de baja"}
+                            </button>
+                          </div>
                         </>
                       )}
                       {permisoActionError[permiso.id] ? <span className={styles.error}>{permisoActionError[permiso.id]}</span> : null}
@@ -313,12 +315,14 @@ export default function RolPage() {
                       </>
                     ) : (
                       <>
-                        <span className={styles.permName}>{permiso.nombrePermiso}</span>
-                        <button className={styles.btnAssign} onClick={() => assign(permiso.id)}>Asignar</button>
-                        <button className={styles.btnAssign} onClick={() => startEditPermiso(permiso)}>Editar</button>
-                        <button className={styles.btnRevoke} onClick={() => void handleDeletePermiso(permiso.id)} disabled={deletingPermisoId === permiso.id}>
-                          {deletingPermisoId === permiso.id ? "..." : "Dar de baja"}
-                        </button>
+                        <span className={styles.permName} style={{ flex: 1 }}>{permiso.nombrePermiso}</span>
+                        <div style={{ display: 'flex', gap: '0.75rem' }}>
+                          <button className={styles.btnAssign} onClick={() => assign(permiso.id)}>Asignar</button>
+                          <button className={styles.btnAssign} onClick={() => startEditPermiso(permiso)}>Editar</button>
+                          <button className={styles.btnRevoke} onClick={() => void handleDeletePermiso(permiso.id)} disabled={deletingPermisoId === permiso.id}>
+                            {deletingPermisoId === permiso.id ? "..." : "Dar de baja"}
+                          </button>
+                        </div>
                       </>
                     )}
                     {permisoActionError[permiso.id] ? <span className={styles.error}>{permisoActionError[permiso.id]}</span> : null}

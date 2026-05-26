@@ -13,10 +13,12 @@ import {
 
 export default function Home() {
   const router = useRouter();
+  const [mode, setMode] = useState<"login" | "register">("login");
   const [mailUsuario, setMailUsuario] = useState("");
   const [passwordUsuario, setPasswordUsuario] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const session = useSyncExternalStore(subscribeToAuthSession, getAuthSession, () => null);
 
   useEffect(() => {
@@ -29,9 +31,11 @@ export default function Home() {
     event.preventDefault();
     setSubmitting(true);
     setError("");
+    setSuccess("");
 
     try {
-      const response = await apiFetch("/api/auth/login", {
+      const endpoint = mode === "login" ? "/api/auth/login" : "/api/auth/register";
+      const response = await apiFetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -43,12 +47,20 @@ export default function Home() {
       });
 
       if (!response.ok) {
-        setError(await readApiError(response, "No se pudo iniciar sesion."));
+        setError(
+          await readApiError(
+            response,
+            mode === "login" ? "No se pudo iniciar sesion." : "No se pudo registrar el usuario."
+          )
+        );
         return;
       }
 
-      const session = (await response.json()) as AuthSession;
-      saveAuthSession(session);
+      const nextSession = (await response.json()) as AuthSession;
+      saveAuthSession(nextSession);
+      if (mode === "register") {
+        setSuccess("Usuario creado correctamente.");
+      }
       router.replace("/dashboard");
     } catch {
       setError("No se pudo conectar con el backend.");
@@ -72,7 +84,15 @@ export default function Home() {
       <section className={styles.card}>
         <div className={styles.logoContainer}>
           <div className={styles.logoEmblem}>
-            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" className={styles.svgSymbol}>
+            <svg
+              viewBox="0 0 40 40"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className={styles.svgSymbol}
+            >
               <line x1="6" y1="20" x2="34" y2="20" />
               <line x1="20" y1="6" x2="20" y2="34" />
               <path d="M11 6 C11 16, 17 20, 20 20 C17 20, 11 24, 11 34" />
@@ -81,7 +101,7 @@ export default function Home() {
           </div>
           <div className={styles.logoText}>
             <span className={styles.logoAcronym}>UTN</span>
-            <span className={styles.logoCaption}>UNIVERSIDAD TECNOLÓGICA NACIONAL</span>
+            <span className={styles.logoCaption}>UNIVERSIDAD TECNOLOGICA NACIONAL</span>
           </div>
         </div>
 
@@ -89,8 +109,33 @@ export default function Home() {
           SEGURIDAD <span className={styles.titleUtn}>UTN</span>
         </h1>
         <p className={styles.subtitle}>
-          Gestión inteligente de autenticación, sistemas, roles y permisos
+          Gestion inteligente de autenticacion, sistemas, roles y permisos
         </p>
+
+        <div className={styles.modeSwitch}>
+          <button
+            type="button"
+            className={`${styles.modeButton} ${mode === "login" ? styles.modeButtonActive : ""}`}
+            onClick={() => {
+              setMode("login");
+              setError("");
+              setSuccess("");
+            }}
+          >
+            Ingresar
+          </button>
+          <button
+            type="button"
+            className={`${styles.modeButton} ${mode === "register" ? styles.modeButtonActive : ""}`}
+            onClick={() => {
+              setMode("register");
+              setError("");
+              setSuccess("");
+            }}
+          >
+            Registrarse
+          </button>
+        </div>
 
         <form className={styles.form} onSubmit={handleSubmit}>
           <div className={styles.field}>
@@ -120,9 +165,16 @@ export default function Home() {
           </div>
 
           {error ? <p className={styles.error}>{error}</p> : null}
+          {success ? <p className={styles.success}>{success}</p> : null}
 
           <button className="btn-primary" type="submit" disabled={submitting}>
-            {submitting ? "Ingresando..." : "Ingresar"}
+            {submitting
+              ? mode === "login"
+                ? "Ingresando..."
+                : "Registrando..."
+              : mode === "login"
+                ? "Ingresar"
+                : "Crear usuario"}
           </button>
         </form>
       </section>
