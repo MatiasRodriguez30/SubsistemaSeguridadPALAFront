@@ -1,90 +1,81 @@
-# SEGURIDAD UTN - Frontend (Panel de Control)
+# Subsistema de Seguridad PALA - Frontend
 
-Frontend administrativo del Subsistema de Seguridad y Gestion de Accesos del proyecto PALA - Universidad Tecnologica Nacional. Permite autenticarse, registrar usuarios del panel y administrar sistemas, roles, permisos y accesos.
+Frontend administrativo del Subsistema de Seguridad PALA. Permite iniciar sesion, registrar usuarios del panel, verificar correo, recuperar contrasena y administrar sistemas, roles, permisos y usuarios por sistema.
 
-## Tecnologias principales
+## Tecnologias
 
 - Next.js 16
 - React 19
 - TypeScript
 - CSS Modules
-- `pnpm`
+- Vercel para deploy
 
-## Requisitos previos
+## Como funciona
 
-- Node.js 20 o superior.
-- `pnpm` instalado globalmente.
-- Backend disponible en `http://localhost:8080`.
+El frontend consume el backend mediante rutas `/api/...`. En desarrollo esas rutas apuntan a `http://localhost:8080`; en produccion apuntan al backend publicado en Render.
 
-## Instalacion y ejecucion local
+La variable que controla esto es:
 
-1. Ubicarse en el directorio del frontend:
-
-```bash
-cd subsistemaSeguridadFront
+```properties
+BACKEND_API_URL=http://localhost:8080
 ```
 
-2. Instalar dependencias:
+En Vercel debe cambiarse por:
 
-```bash
-pnpm install
+```properties
+BACKEND_API_URL=https://tu-backend-en-render.onrender.com
 ```
 
-3. Ejecutar el entorno de desarrollo:
+## Autenticacion
 
-```bash
-pnpm run dev
+El registro no inicia sesion directamente. Primero crea el usuario y solicita verificacion por correo. Luego el usuario carga el codigo recibido y recien ahi el backend devuelve el JWT.
+
+Flujos disponibles:
+
+- Login
+- Registro con verificacion por correo
+- Reenvio de codigo
+- Recuperacion de contrasena
+- Cambio de tema claro/oscuro
+
+## Variables de entorno
+
+Archivo local:
+
+```text
+.env
 ```
 
-La aplicacion inicia por defecto en `http://localhost:3000`.
+Plantilla versionable:
 
-4. Build de produccion:
-
-```bash
-pnpm run build
+```text
+.env.example
 ```
 
-5. Ejecutar produccion:
+## Ejecucion local
 
-```bash
-pnpm run start
+```powershell
+cd D:\PALASeminario\subsistemaSeguridadFront
+npm install
+npm run dev
 ```
 
-## Flujo de autenticacion
+URL local:
 
-La pantalla principal permite dos acciones:
-
-- `Login`: usa `POST /api/auth/login`.
-- `Register`: usa `POST /api/auth/register`.
-
-Ambos flujos envian:
-
-```json
-{
-  "mailUsuario": "admin@ejemplo.com",
-  "passwordUsuario": "123456"
-}
+```text
+http://localhost:3000
 ```
 
-Cuando la autenticacion o el registro son correctos, el frontend guarda la sesion devuelta por el backend y redirige al dashboard.
+## Build
 
-## Uso del JWT en el frontend
-
-El frontend trabaja con `Authorization: Bearer <JWT>` para consumir endpoints protegidos. No debe enviar `X-System-Key` en requests originados desde el navegador.
-
-Ejemplo:
-
-```http
-GET /api/auth/me HTTP/1.1
-Host: localhost:8080
-Authorization: Bearer <JWT>
+```powershell
+npm run build
 ```
 
-La `X-System-Key` queda reservada para integraciones server-to-server contra el subsistema de seguridad.
+## Deploy en Vercel
 
-## Estructura relevante del proyecto
+1. Crear proyecto en Vercel conectado a este repositorio.
+2. Configurar `BACKEND_API_URL` con la URL publica de Render.
+3. Deployar.
 
-- `src/app/page.tsx`: pantalla principal con cambio entre `login` y `register`.
-- `src/app/dashboard/`: vistas del panel administrativo.
-- `src/lib/api.ts`: cliente HTTP que adjunta el header `Authorization` cuando existe sesion.
-- `src/lib/auth.ts`: almacenamiento local y suscripcion de la sesion autenticada.
+El backend debe tener CORS/proxy disponible mediante las rutas configuradas en Next.

@@ -22,11 +22,24 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const themeScript = `
+    try {
+      var theme = localStorage.getItem("subsistemaSeguridad.theme") === "light" ? "light" : "dark";
+      document.documentElement.dataset.theme = theme;
+    } catch (_) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  `;
+
   return (
     <html
       lang="en"
       className={`${bricolage.variable} ${syne.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <div className="animate-fade-in" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
           {children}

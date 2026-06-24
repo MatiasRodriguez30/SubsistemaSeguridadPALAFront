@@ -1,4 +1,5 @@
-:root {
+:root,
+:root[data-theme="dark"] {
   --background: #000000;
   --foreground: #FFFFFF;
   --primary: #FFFFFF;
@@ -14,12 +15,50 @@
   --success: #00E676;
   --success-bg: rgba(0, 230, 118, 0.1);
   --success-border: rgba(0, 230, 118, 0.25);
-  --accent: #888888;
+  --accent: #10B981;
   --accent-glow: rgba(255, 255, 255, 0.1);
   --text-main: #FFFFFF;
   --text-muted: #A3A3A3;
+  --input-bg: #111111;
+  --input-focus-bg: #1A1A1A;
+  --button-bg: #FFFFFF;
+  --button-fg: #000000;
+  --button-hover-bg: #E5E5E5;
+  --pattern-a: rgba(255, 255, 255, 0.05);
+  --pattern-b: rgba(255, 255, 255, 0.03);
+  --pattern-grid: rgba(255, 255, 255, 0.05);
   --font-sans: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-heading: var(--font-heading), var(--font-sans);
+}
+
+:root[data-theme="light"] {
+  --background: #FAFAFA;
+  --foreground: #0A0A0A;
+  --primary: #111111;
+  --primary-hover: #000000;
+  --primary-glow: rgba(0, 0, 0, 0.08);
+  --surface: #FFFFFF;
+  --surface-hover: #FFFFFF;
+  --surface-border: rgba(10, 10, 10, 0.14);
+  --surface-border-hover: rgba(10, 10, 10, 0.28);
+  --error: #B42346;
+  --error-bg: rgba(180, 35, 70, 0.08);
+  --error-border: rgba(180, 35, 70, 0.22);
+  --success: #087443;
+  --success-bg: rgba(8, 116, 67, 0.1);
+  --success-border: rgba(8, 116, 67, 0.18);
+  --accent: #1558D6;
+  --accent-glow: rgba(21, 88, 214, 0.12);
+  --text-main: #0A0A0A;
+  --text-muted: #5F6368;
+  --input-bg: #FFFFFF;
+  --input-focus-bg: #FFFFFF;
+  --button-bg: #111111;
+  --button-fg: #FFFFFF;
+  --button-hover-bg: #000000;
+  --pattern-a: rgba(0, 0, 0, 0.03);
+  --pattern-b: rgba(21, 88, 214, 0.03);
+  --pattern-grid: rgba(0, 0, 0, 0.04);
 }
 
 * {
@@ -35,9 +74,9 @@ body {
   display: flex;
   flex-direction: column;
   background-image: 
-    radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 40%),
-    radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.03) 0%, transparent 40%),
-    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    radial-gradient(circle at 10% 20%, var(--pattern-a) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, var(--pattern-b) 0%, transparent 40%),
+    radial-gradient(var(--pattern-grid) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 40px 40px;
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
@@ -61,8 +100,8 @@ body {
 }
 
 .btn-primary {
-  background: #FFFFFF;
-  color: #000000;
+  background: var(--button-bg);
+  color: var(--button-fg);
   border: none;
   padding: 0.75rem 1.5rem;
   border-radius: 10px;
@@ -80,7 +119,7 @@ body {
 
 .btn-primary:hover:not(:disabled) {
   transform: translateY(-2px);
-  background: #E5E5E5;
+  background: var(--button-hover-bg);
   box-shadow: 0 6px 20px 0 rgba(255, 255, 255, 0.3);
 }
 
@@ -97,7 +136,7 @@ body {
 .input-field {
   width: 100%;
   padding: 0.75rem 1.1rem;
-  background: #111111;
+  background: var(--input-bg);
   border: 1px solid var(--surface-border);
   border-radius: 10px;
   color: var(--text-main);
@@ -111,8 +150,13 @@ body {
 .input-field:focus {
   outline: none;
   border-color: var(--primary);
-  background: #1A1A1A;
+  background: var(--input-focus-bg);
   box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.input-field:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 
 .input-field::placeholder {
@@ -130,7 +174,7 @@ select.input-field {
 }
 
 select.input-field option {
-  background: #ffffff;
+  background: var(--surface);
   color: var(--text-main);
 }
 

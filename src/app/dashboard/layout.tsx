@@ -1,21 +1,27 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import styles from "./layout.module.css";
 import { clearAuthSession, getAuthSession, subscribeToAuthSession } from "@/lib/auth";
+import { applyTheme, getStoredTheme, saveTheme, type ThemeMode } from "@/lib/theme";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const session = useSyncExternalStore(subscribeToAuthSession, getAuthSession, () => null);
+  const [theme, setTheme] = useState<ThemeMode>(() => getStoredTheme());
 
   useEffect(() => {
     if (!session) {
       router.replace("/");
     }
   }, [router, session]);
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
 
   if (!session) {
     return null;
@@ -24,6 +30,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const handleLogout = () => {
     clearAuthSession();
     router.replace("/");
+  };
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    applyTheme(nextTheme);
+    saveTheme(nextTheme);
   };
 
   return (
@@ -48,6 +61,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </Link>
         </nav>
         <div className={styles.userPanel}>
+          <button
+            type="button"
+            className={styles.themeButton}
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+          >
+            <span className={styles.themeDot} aria-hidden="true" />
+            {theme === "dark" ? "Oscuro" : "Claro"}
+          </button>
           <div className={styles.userMeta}>
             <span className={styles.userMail}>{session?.mailUsuario}</span>
           </div>
