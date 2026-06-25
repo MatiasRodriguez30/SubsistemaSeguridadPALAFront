@@ -356,3 +356,39 @@
     padding: 2.5rem 1.5rem;
   }
 }
+
+/* ── Requisitos de contraseña ── */
+.passwordHints {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.passwordHints li {
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: color 0.2s ease;
+}
+
+.passwordHints li::before {
+  content: "○";
+  font-size: 0.7rem;
+  flex-shrink: 0;
+}
+
+.hintPending {
+  color: var(--text-muted);
+}
+
+.hintOk {
+  color: #22c55e;
+}
+
+.hintOk::before {
+  content: "✓" !important;
+}

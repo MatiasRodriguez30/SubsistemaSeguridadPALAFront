@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useCallback, useEffect, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
@@ -310,8 +310,16 @@ export default function SystemPage() {
       return;
     }
 
-    if (newPassword.length < 6) {
-      setUsuarioSistemaError("La contraseña debe tener al menos 6 caracteres.");
+    if (newPassword.length < 8) {
+      setUsuarioSistemaError("La contraseña debe tener al menos 8 caracteres.");
+      return;
+    }
+    if (!/[A-Z]/.test(newPassword)) {
+      setUsuarioSistemaError("La contraseña debe contener al menos una letra mayúscula.");
+      return;
+    }
+    if (!/[a-z]/.test(newPassword)) {
+      setUsuarioSistemaError("La contraseña debe contener al menos una letra minúscula.");
       return;
     }
 
@@ -377,10 +385,24 @@ export default function SystemPage() {
 
     const password = (passwordDrafts[usuarioSistemaId] || "").trim();
 
-    if (password.length < 6) {
+    if (password.length < 8) {
       setUsuarioActionErrors((previous) => ({
         ...previous,
-        [usuarioSistemaId]: "La contraseña debe tener al menos 6 caracteres.",
+        [usuarioSistemaId]: "La contraseña debe tener al menos 8 caracteres.",
+      }));
+      return;
+    }
+    if (!/[A-Z]/.test(password)) {
+      setUsuarioActionErrors((previous) => ({
+        ...previous,
+        [usuarioSistemaId]: "La contraseña debe contener al menos una letra mayúscula.",
+      }));
+      return;
+    }
+    if (!/[a-z]/.test(password)) {
+      setUsuarioActionErrors((previous) => ({
+        ...previous,
+        [usuarioSistemaId]: "La contraseña debe contener al menos una letra minúscula.",
       }));
       return;
     }

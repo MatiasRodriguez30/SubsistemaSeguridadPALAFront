@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { FormEvent, useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
@@ -95,7 +95,17 @@ export default function Home() {
     router.replace("/dashboard");
   };
 
+  const validarPassword = (password: string): string | null => {
+    if (password.length < 8) return "La contraseña debe tener al menos 8 caracteres.";
+    if (!/[A-Z]/.test(password)) return "La contraseña debe contener al menos una letra mayúscula.";
+    if (!/[a-z]/.test(password)) return "La contraseña debe contener al menos una letra minúscula.";
+    return null;
+  };
+
   const handleRegisterSubmit = async () => {
+    const passwordError = validarPassword(passwordUsuario);
+    if (passwordError) { setError(passwordError); return; }
+
     const response = await apiFetch("/api/auth/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -180,6 +190,9 @@ export default function Home() {
   };
 
   const handleResetSubmit = async () => {
+    const passwordError = validarPassword(nuevaPassword);
+    if (passwordError) { setError(passwordError); return; }
+
     const email = pendingMail || mailUsuario;
     const response = await apiFetch("/api/auth/password/reset", {
       method: "POST",
@@ -332,7 +345,7 @@ export default function Home() {
                   type={showPassword ? "text" : "password"}
                   value={passwordUsuario}
                   onChange={(event) => setPasswordUsuario(event.target.value)}
-                  placeholder="******"
+                  placeholder="Mínimo 8 caracteres"
                   required
                 />
                 <button
@@ -344,6 +357,13 @@ export default function Home() {
                   {showPassword ? "Ocultar" : "Ver"}
                 </button>
               </div>
+              {mode === "register" && (
+                <ul className={styles.passwordHints}>
+                  <li className={passwordUsuario.length >= 8 ? styles.hintOk : styles.hintPending}>Mínimo 8 caracteres</li>
+                  <li className={/[A-Z]/.test(passwordUsuario) ? styles.hintOk : styles.hintPending}>Al menos una mayúscula</li>
+                  <li className={/[a-z]/.test(passwordUsuario) ? styles.hintOk : styles.hintPending}>Al menos una minúscula</li>
+                </ul>
+              )}
             </div>
           ) : null}
 
@@ -375,7 +395,7 @@ export default function Home() {
                   type={showNewPassword ? "text" : "password"}
                   value={nuevaPassword}
                   onChange={(event) => setNuevaPassword(event.target.value)}
-                  placeholder="Minimo 6 caracteres"
+                  placeholder="Mínimo 8 caracteres"
                   required
                 />
                 <button
@@ -387,6 +407,11 @@ export default function Home() {
                   {showNewPassword ? "Ocultar" : "Ver"}
                 </button>
               </div>
+              <ul className={styles.passwordHints}>
+                <li className={nuevaPassword.length >= 8 ? styles.hintOk : styles.hintPending}>Mínimo 8 caracteres</li>
+                <li className={/[A-Z]/.test(nuevaPassword) ? styles.hintOk : styles.hintPending}>Al menos una mayúscula</li>
+                <li className={/[a-z]/.test(nuevaPassword) ? styles.hintOk : styles.hintPending}>Al menos una minúscula</li>
+              </ul>
             </div>
           ) : null}
 
