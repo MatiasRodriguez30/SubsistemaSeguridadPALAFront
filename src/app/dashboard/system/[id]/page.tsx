@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
@@ -311,7 +311,7 @@ export default function SystemPage() {
     }
 
     if (newPassword.length < 6) {
-      setUsuarioSistemaError("La contrasena debe tener al menos 6 caracteres.");
+      setUsuarioSistemaError("La contraseña debe tener al menos 6 caracteres.");
       return;
     }
 
@@ -380,7 +380,7 @@ export default function SystemPage() {
     if (password.length < 6) {
       setUsuarioActionErrors((previous) => ({
         ...previous,
-        [usuarioSistemaId]: "La contrasena debe tener al menos 6 caracteres.",
+        [usuarioSistemaId]: "La contraseña debe tener al menos 6 caracteres.",
       }));
       return;
     }
@@ -395,7 +395,7 @@ export default function SystemPage() {
       });
 
       if (!response.ok) {
-        const errorMessage = await readApiError(response, "No se pudo actualizar la contrasena.");
+        const errorMessage = await readApiError(response, "No se pudo actualizar la contraseña.");
         setUsuarioActionErrors((previous) => ({
           ...previous,
           [usuarioSistemaId]: errorMessage,
@@ -411,7 +411,7 @@ export default function SystemPage() {
     } catch {
       setUsuarioActionErrors((previous) => ({
         ...previous,
-        [usuarioSistemaId]: "Error de red al actualizar la contrasena.",
+        [usuarioSistemaId]: "Error de red al actualizar la contraseña.",
       }));
     } finally {
       setPasswordBusyId(null);
@@ -751,7 +751,7 @@ export default function SystemPage() {
                                         <input
                                           className={`input-field ${styles.passwordInput}`}
                                           type="password"
-                                          placeholder="Nueva contrasena"
+                                          placeholder="Nueva contraseña"
                                           value={passwordDrafts[usuarioSistema.id] || ""}
                                           onChange={(event) => {
                                             const nextValue = event.target.value;
@@ -768,7 +768,7 @@ export default function SystemPage() {
                                           onClick={() => void handleUpdatePassword(usuarioSistema.id)}
                                           disabled={passwordBusyId === usuarioSistema.id}
                                         >
-                                          {passwordBusyId === usuarioSistema.id ? "Guardando..." : "Cambiar contrasena"}
+                                          {passwordBusyId === usuarioSistema.id ? "Guardando..." : "Cambiar contraseña"}
                                         </button>
                                       </div>
                                     )}

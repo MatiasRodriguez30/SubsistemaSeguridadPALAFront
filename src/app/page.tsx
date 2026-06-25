@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { FormEvent, useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
@@ -188,7 +188,7 @@ export default function Home() {
     });
 
     if (!response.ok) {
-      setError(await readApiError(response, "No se pudo cambiar la contrasena."));
+      setError(await readApiError(response, "No se pudo cambiar la contraseña."));
       return;
     }
 
@@ -197,7 +197,7 @@ export default function Home() {
     setNuevaPassword("");
     setCodigo("");
     setMode("login");
-    setSuccess(body.message || "La contrasena fue actualizada correctamente.");
+    setSuccess(body.message || "La contraseña fue actualizada correctamente.");
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -281,9 +281,9 @@ export default function Home() {
           {mode === "verify"
             ? "Ingresa el codigo que enviamos a tu correo"
             : mode === "forgot"
-              ? "Solicita un codigo para cambiar tu contrasena"
+              ? "Solicita un codigo para cambiar tu contraseña"
               : mode === "reset"
-                ? "Carga el codigo recibido y tu nueva contrasena"
+                ? "Carga el codigo recibido y tu nueva contraseña"
                 : "Gestion inteligente de autenticacion, sistemas, roles y permisos"}
         </p>
 
@@ -324,7 +324,7 @@ export default function Home() {
 
           {isPasswordVisible ? (
             <div className={styles.field}>
-              <label htmlFor="passwordUsuario">Contrasena</label>
+              <label htmlFor="passwordUsuario">Contraseña</label>
               <div className={styles.passwordControl}>
                 <input
                   id="passwordUsuario"
@@ -339,7 +339,7 @@ export default function Home() {
                   type="button"
                   className={styles.passwordToggle}
                   onClick={() => setShowPassword((current) => !current)}
-                  aria-label={showPassword ? "Ocultar contrasena" : "Mostrar contrasena"}
+                  aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
                 >
                   {showPassword ? "Ocultar" : "Ver"}
                 </button>
@@ -367,7 +367,7 @@ export default function Home() {
 
           {mode === "reset" ? (
             <div className={styles.field}>
-              <label htmlFor="nuevaPassword">Nueva contrasena</label>
+              <label htmlFor="nuevaPassword">Nueva contraseña</label>
               <div className={styles.passwordControl}>
                 <input
                   id="nuevaPassword"
@@ -382,7 +382,7 @@ export default function Home() {
                   type="button"
                   className={styles.passwordToggle}
                   onClick={() => setShowNewPassword((current) => !current)}
-                  aria-label={showNewPassword ? "Ocultar nueva contrasena" : "Mostrar nueva contrasena"}
+                  aria-label={showNewPassword ? "Ocultar nueva contraseña" : "Mostrar nueva contraseña"}
                 >
                   {showNewPassword ? "Ocultar" : "Ver"}
                 </button>
@@ -404,13 +404,13 @@ export default function Home() {
                     ? "Verificar correo"
                     : mode === "forgot"
                       ? "Enviar codigo"
-                      : "Cambiar contrasena"}
+                      : "Cambiar contraseña"}
           </button>
 
           <div className={styles.secondaryActions}>
             {mode === "login" ? (
               <button type="button" className={styles.textButton} onClick={() => switchMode("forgot")}>
-                Olvide mi contrasena
+                Olvide mi contraseña
               </button>
             ) : null}
 
